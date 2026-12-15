@@ -1,0 +1,18 @@
+manifest:
+  self:
+    path: OpenHVAC
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import:
+        # Clone only the modules that are strictly needed by the application
+        name-allowlist:
+          - cmsis_6       # required by the ARM port for Cortex-M
+          - hal_rpi_pico  # RP2040 hardware abstraction layer
+          - hal_infineon  # CYW43439 Wi-Fi chip driver library
