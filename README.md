@@ -1,5 +1,6 @@
 # OpenHVAC
 
+
 ## Setup Workspace
 In any workspace directory run:
 - `python3 -m venv .venv`
@@ -10,6 +11,12 @@ In any workspace directory run:
 - `west update`
 - `west blobs fetch hal_infineon` to get [Wi-Fi Firmware Setup](https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html#wi-fi-firmware-setup)
 - `pip install jsonschema patool requests semver tqdm pyelftools`
+
+## Install Tools
 - `west sdk install -t arm-zephyr-eabi`
 
-## Build
+## Build, Flash and, Debug
+- Raspberry pi pico2 `west build -b rpi_pico2/rp2350a/m33_0/w .`
+- Raspberry pi pico `west build -b rpi_pico/rp2040/w .`
+- `west flash`
+
