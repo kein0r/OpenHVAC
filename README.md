@@ -16,7 +16,10 @@ In any workspace directory run:
 - `west sdk install -t arm-zephyr-eabi`
 
 ## Build, Flash and, Debug
+:warning: **Note:** Install libncurses6-compat and `export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt` to avoid `NCURSESW6_5.6.20061217' not found problem.
+- `source .venv/bin/activate`
+- `cd OpenHVAC`
 - Raspberry pi pico2 `west build -b rpi_pico2/rp2350a/m33_0/w .`
 - Raspberry pi pico `west build -b rpi_pico/rp2040/w .`
 - `west flash`
-
+- `west debug`
