@@ -1,6 +1,5 @@
 # OpenHVAC
 
-
 ## Setup Workspace
 In any workspace directory run:
 - `python3 -m venv .venv`
@@ -13,10 +12,15 @@ In any workspace directory run:
 - `pip install jsonschema patool requests semver tqdm pyelftools`
 
 ## Install Tools
+:warning: **Note:** Install libncurses6-compat and `export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt` to avoid `NCURSESW6_5.6.20061217' not found problem.
+- `source .venv/bin/activate`
 - `west sdk install -t arm-zephyr-eabi`
 
+## Program
+- `source .venv/bin/activate`
+- `code OpenHVAC`
+
 ## Build, Flash and, Debug
-:warning: **Note:** Install libncurses6-compat and `export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt` to avoid `NCURSESW6_5.6.20061217' not found problem.
 - `source .venv/bin/activate`
 - `cd OpenHVAC`
 - Raspberry pi pico2 `west build -b rpi_pico2/rp2350a/m33_0/w .`
