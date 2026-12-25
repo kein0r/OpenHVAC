@@ -7,10 +7,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout project
+        uses: actions/checkout@v7
         with:
           path: OpenHVAC
-      - name: Checkout and setup Zephyr
+      - name: Setup Zephyr
         run: |
           python3 -m venv .venv
           source .venv/bin/activate
