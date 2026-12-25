@@ -17,3 +17,9 @@ jobs:
           source .venv/bin/activate
           pip install west
           west init -l OpenHVAC/
+          west update
+          west blobs fetch hal_infineon
+          pip install jsonschema patool requests semver tqdm pyelftools
+      - name: Install tools
+        run: |
+          west sdk install -t arm-zephyr-eabi
