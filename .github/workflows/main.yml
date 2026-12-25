@@ -1,0 +1,15 @@
+name: Build Zephyr binary
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup workspace
+        run: >
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install west
