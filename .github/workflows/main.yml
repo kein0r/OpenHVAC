@@ -24,6 +24,4 @@ jobs:
           west init -l OpenHVAC/
           west update
           west blobs fetch hal_infineon
-      - name: Install tools
-        run: |
           west sdk install -t arm-zephyr-eabi
