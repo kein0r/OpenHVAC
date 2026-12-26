@@ -13,7 +13,6 @@ jobs:
           path: OpenHVAC
       - name: Setup Zephyr
         run: |
-          cd ..
           python3 -m venv .venv
           source .venv/bin/activate
           pip install west
