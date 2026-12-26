@@ -25,3 +25,8 @@ jobs:
           west update
           west blobs fetch hal_infineon
           west sdk install -t arm-zephyr-eabi
+      - name: Build binary
+        run: |
+          python3 -m venv .venv
+          cd OpenHVAC
+          west build -b rpi_pico/rp2040/w .
