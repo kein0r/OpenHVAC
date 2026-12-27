@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Zephyr Debugging",
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "external",
+      "gdbPath": "${userHome}/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+      "gdbTarget": "localhost:3333",
+      "device": "Raspberry pico",
+      "preLaunchTask": "Start debugserver",
+      "postDebugTask": "Stop debugserver"
+    }
+  ]
+}

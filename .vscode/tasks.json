@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build project (rp2040w)",
+      "type": "shell",
+      "group": {
+          "kind": "build",
+          "isDefault": true
+      },
+      "linux": {
+          "command": "west"
+      },
+      "args": [
+          "build",
+          "-b",
+          "rpi_pico/rp2040/w"
+      ],
+      "problemMatcher": [
+          "$gcc"
+      ]
+    },
+    {
+      "label": "Start debugserver",
+      "type": "shell",
+      "command": "west",
+      "args": ["debugserver", "-r", "openocd"],
+      "options": {
+        "env": {
+          "LD_LIBRARY_PATH": "/usr/lib64/ncurses6nt"
+        }
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^(Info |Warn |Error):(.*)$",
+          "severity": 1,
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Open On-Chip Debugger.*",
+          "endsPattern": ".*watchpoints.*"
+        }
+      },
+      "isBackground": true,
+      "runOptions": {
+        "instanceLimit": 1,
+        "instancePolicy": "terminateOldest"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "close": true
+      }
+    },
+    {
+      "label": "Stop debugserver",
+      "type": "process",
+      "command": "${command:workbench.action.tasks.terminate}"
+    }
+  ]
+}
