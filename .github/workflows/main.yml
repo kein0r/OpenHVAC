@@ -1,10 +1,10 @@
 name: Build Zephyr binary
 
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 
 jobs:
   build:
-    runs-on: [ubuntu-latest]
+    runs-on: [ubuntu-latest, local]
 
     steps:
       - name: Checkout project
@@ -25,6 +25,15 @@ jobs:
           west update
           west blobs fetch hal_infineon
           west sdk install -t arm-zephyr-eabi
+      - name: Checkout Matter
+        uses: actions/checkout@v7
+        with:
+          repository: https://github.com/project-chip/connectedhomeip.git
+          path: connectedhomeip
+          fetch-depth: 1
+      - name: Setup Matter and dependencies
+        run: |
+          ./connectedhomeip/scripts/checkout_submodules.py --shallow --platform linux
       - name: Build binary
         run: |
           source .venv/bin/activate
