@@ -12,30 +12,3 @@
 		led0 = &led0;
 	};
 };
-
-&pinctrl {
-        pio1_uart0_default: pio1_uart0_default {
-                rx_pins {
-                        pinmux = <PIO1_P1>;
-                        input-enable;
-                        bias-pull-up;
-                };
-
-                tx_pins {
-                        pinmux = <PIO1_P0>;
-                };
-        };
-};
-
-&uart0 {
-        status = "okay";
-
-        pio1_uart0: uart0 {
-
-                compatible = "raspberrypi,pico-uart-pio";
-                pinctrl-0 = <&pio1_uart0_default>;
-                pinctrl-names = "default";
-                current-speed = <115200>;
-                status = "okay";
-        };
-};
