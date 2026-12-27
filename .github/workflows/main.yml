@@ -27,6 +27,6 @@ jobs:
           west sdk install -t arm-zephyr-eabi
       - name: Build binary
         run: |
-          python3 -m venv .venv
+          source .venv/bin/activate
           cd OpenHVAC
           west build -b rpi_pico/rp2040/w .
