@@ -26,7 +26,7 @@ jobs:
       - name: Checkout Matter
         uses: actions/checkout@v7
         with:
-          repository: https://github.com/project-chip/connectedhomeip.git
+          repository: project-chip/connectedhomeip
           path: connectedhomeip
           fetch-depth: 1
       - name: Setup Matter and dependencies
