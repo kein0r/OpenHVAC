@@ -1,11 +1,13 @@
 # OpenHVAC
 
+[![Build Zephyr binary](https://github.com/kein0r/OpenHVAC/actions/workflows/main.yml/badge.svg)](https://github.com/kein0r/OpenHVAC/actions/workflows/main.yml)
+
 ## Setup workspace
 
 ### Clone Matter
 Below is the essential part of https://github.com/project-chip/connectedhomeip/blob/master/docs/guides/BUILDING.md
 - `git clone --depth=1 https://github.com/project-chip/connectedhomeip.git`
-- `./connectedhomeip/scripts/checkout_submodules.py --shallow --platform  linux`
+- `./connectedhomeip/scripts/checkout_submodules.py --shallow --platform linux`
 - `source connectedhomeip/.environment/activate.sh`
 
 ### Clone Zephyr
