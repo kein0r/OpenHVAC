@@ -13,8 +13,6 @@ jobs:
           path: OpenHVAC
       - name: Get Python
         uses: actions/setup-python@v7
-        with: 
-          python-version: '3.x'
       - name: Setup Zephyr and dependencies
         run: |
           python3 -m venv .venv
