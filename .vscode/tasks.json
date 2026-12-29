@@ -20,42 +20,19 @@
           "$gcc"
       ]
     },
-    {
-      "label": "Start debugserver",
-      "type": "shell",
-      "command": "west",
-      "args": ["debugserver", "-r", "openocd"],
-      "options": {
-        "env": {
-          "LD_LIBRARY_PATH": "/usr/lib64/ncurses6nt"
-        }
+		{
+			"label": "Flash",
+			"type": "shell",
+      "group": {
+          "kind": "build",
+          "isDefault": true
       },
-      "problemMatcher": {
-        "pattern": {
-          "regexp": "^(Info |Warn |Error):(.*)$",
-          "severity": 1,
-          "message": 2
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": "^Open On-Chip Debugger.*",
-          "endsPattern": ".*watchpoints.*"
-        }
-      },
-      "isBackground": true,
-      "runOptions": {
-        "instanceLimit": 1,
-        "instancePolicy": "terminateOldest"
-      },
-      "presentation": {
-        "reveal": "silent",
-        "close": true
-      }
-    },
-    {
-      "label": "Stop debugserver",
-      "type": "process",
-      "command": "${command:workbench.action.tasks.terminate}"
-    }
+			"command": "west",
+			"args": [
+				"flash"
+			],
+			"dependsOn": ["Build project (rp2040w)"],
+			"problemMatcher": []
+		}
   ]
 }

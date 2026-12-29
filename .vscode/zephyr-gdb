@@ -1,0 +1,3 @@
+#!/bin/sh
+export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt
+exec "$HOME/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb" "$@"
