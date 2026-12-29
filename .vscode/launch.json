@@ -11,6 +11,9 @@
       "preLaunchTask": "Build project (rp2040w)",
       "gdbPath": "${workspaceFolder}/.vscode/zephyr-gdb",
       "serverpath": "${userHome}/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr/bin/openocd",
+      "openOCDLaunchCommands": [
+        "adapter speed 5000"
+      ],
       "device": "RP2040",
       "searchDir": [
         "${userHome}/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr/share/openocd/scripts"
