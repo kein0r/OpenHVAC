@@ -3,9 +3,8 @@ name: Build Zephyr binary
 on: [workflow_dispatch]
 
 jobs:
-  build:
+  setup:
     runs-on: [ubuntu-latest, local]
-
     steps:
       - name: Checkout project
         uses: actions/checkout@v7
@@ -33,8 +32,21 @@ jobs:
       - name: Setup Matter and dependencies
         run: |
           ./connectedhomeip/scripts/checkout_submodules.py --shallow --platform linux
+  build:
+    runs-on: [ubuntu-latest, local]
+    needs: setup
+    steps:
       - name: Build binary
         run: |
           source .venv/bin/activate
           cd OpenHVAC
           west build -b rpi_pico/rp2040/w .
+  flash:
+    runs-on: [ubuntu-latest, local]
+    needs: build
+    steps:
+      - name: Flash binary
+        run: |
+          source .venv/bin/activate
+          cd OpenHVAC
+          west flash
