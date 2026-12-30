@@ -41,3 +41,9 @@ Install Matter dependencies in Zephyr venv (yes, again)
 - Raspberry pi pico `west build -b rpi_pico/rp2040/w .`
 - `west flash`
 - `west debug`
+
+## Test tools
+# Build chip-tool
+Dependencies: libopenssl-3-devel, libevent-devel, gcc-c++
+- `cd connectedhomeip`
+- `./scripts/examples/gn_build_example.sh examples/chip-tool chip-tool`

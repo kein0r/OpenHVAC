@@ -16,3 +16,6 @@ manifest:
           - cmsis_6       # required by the ARM port for Cortex-M
           - hal_rpi_pico  # RP2040 hardware abstraction layer
           - hal_infineon  # CYW43439 Wi-Fi chip driver library
+          - openthread
+          - mbedtls
+          - tf-psa-crypto
