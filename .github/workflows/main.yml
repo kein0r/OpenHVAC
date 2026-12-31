@@ -9,7 +9,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v7
         with:
-          path: OpenHVAC
+          path: OpenThermoMatter
       - name: Get Python
         uses: actions/setup-python@v7
       - name: Setup Zephyr and dependencies
@@ -19,7 +19,7 @@ jobs:
           pip install jsonschema patool requests semver tqdm pyelftools
           rm -rf .west
           pip install west
-          west init -l OpenHVAC/
+          west init -l OpenThermoMatter/
           west update
           west blobs fetch hal_infineon
           west sdk install -t arm-zephyr-eabi
@@ -39,7 +39,7 @@ jobs:
       - name: Build binary
         run: |
           source .venv/bin/activate
-          cd OpenHVAC
+          cd OpenThermoMatter
           west build -b rpi_pico/rp2040/w .
   flash:
     runs-on: [ubuntu-latest, local]
@@ -48,5 +48,5 @@ jobs:
       - name: Flash binary
         run: |
           source .venv/bin/activate
-          cd OpenHVAC
-          west flash
+          cd OpenThermoMatter
+          #west flash
