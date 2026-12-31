@@ -1,6 +1,6 @@
-# OpenHVAC
+# OpenThermoMatter
 
-[![Build Zephyr binary](https://github.com/kein0r/OpenHVAC/actions/workflows/main.yml/badge.svg)](https://github.com/kein0r/OpenHVAC/actions/workflows/main.yml)
+[![Build Zephyr binary](https://github.com/kein0r/OpenThermoMatter/actions/workflows/main.yml/badge.svg)](https://github.com/kein0r/OpenThermoMatter/actions/workflows/main.yml)
 
 ## Setup workspace
 
@@ -16,8 +16,8 @@ Below is the essential part of [Prepare for building](https://project-chip.githu
 - `source .venv/bin/activate`
 - `pip install jsonschema patool requests semver tqdm pyelftools`
 - `pip install west`
-- `git clone https://github.com/kein0r/OpenHVAC.git`
-- `west init -l OpenHVAC/`
+- `git clone https://github.com/kein0r/OpenThermoMatter.git`
+- `west init -l OpenThermoMatter/`
 - `west update`
 - `west blobs fetch hal_infineon` to get [Wi-Fi Firmware Setup](https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html#wi-fi-firmware-setup)
 
@@ -32,11 +32,11 @@ Install Matter dependencies in Zephyr venv (yes, again)
 **Note:** Always activate Matter environment first, then the Zephyr .venv [Building](https://github.com/SiliconLabsSoftware/matter_sdk/blob/main/docs/platforms/nxp/nxp_zephyr_guide.md#building)
 - `source ./connectedhomeip/scripts/activate.sh`
 - `source .venv/bin/activate`
-- `code OpenHVAC`
+- `code OpenThermoMatter`
 
 ### Build, flash, and debug
 :warning: **Note:** Install libncurses6-compat and `export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt` to avoid `NCURSESW6_5.6.20061217' not found problem.
-- `cd OpenHVAC`
+- `cd OpenThermoMatter`
 - Raspberry pi pico2 `west build -b rpi_pico2/rp2350a/m33_0/w .`
 - Raspberry pi pico `west build -b rpi_pico/rp2040/w .`
 - `west flash`

@@ -8,7 +8,7 @@ list(APPEND ZEPHYR_EXTRA_MODULES ${CHIP_ROOT}/config/zephyr/chip-module)
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
-project(OpenHVAC)
+project(OpenThermoMatter)
 
 include(${CHIP_ROOT}/config/zephyr/app/enable-gnu-std.cmake)
 include(${CHIP_ROOT}/src/app/chip_data_model.cmake)
