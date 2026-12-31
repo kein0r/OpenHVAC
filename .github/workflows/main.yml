@@ -32,12 +32,17 @@ jobs:
       - name: Setup Matter and dependencies
         run: |
           ./connectedhomeip/scripts/checkout_submodules.py --shallow --platform linux
+          source ./connectedhomeip/scripts/activate.sh
+          source .venv/bin/activate
+          pip install -r ./connectedhomeip/scripts/setup/requirements.build.txt
+          pip install -r ./connectedhomeip/scripts/setup/requirements.zephyr.txt
   build:
     runs-on: [ubuntu-latest, local]
     needs: setup
     steps:
       - name: Build binary
         run: |
+          source ./connectedhomeip/scripts/activate.sh
           source .venv/bin/activate
           cd OpenThermoMatter
           west build -b rpi_pico/rp2040/w .

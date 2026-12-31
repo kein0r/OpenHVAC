@@ -32,7 +32,6 @@ Install Matter dependencies in Zephyr venv (yes, again)
 **Note:** Always activate Matter environment first, then the Zephyr .venv [Building](https://github.com/SiliconLabsSoftware/matter_sdk/blob/main/docs/platforms/nxp/nxp_zephyr_guide.md#building)
 - `source ./connectedhomeip/scripts/activate.sh`
 - `source .venv/bin/activate`
-- `code OpenThermoMatter`
 
 ### Build, flash, and debug
 :warning: **Note:** Install libncurses6-compat and `export LD_LIBRARY_PATH=/usr/lib64/ncurses6nt` to avoid `NCURSESW6_5.6.20061217' not found problem.
