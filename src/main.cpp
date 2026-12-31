@@ -3,10 +3,23 @@
 #include <zephyr/net/wifi_mgmt.h>
 #include <zephyr/net/net_mgmt.h>
 
-#include <lib/support/logging/CHIPLogging.h>
+#include <app/clusters/network-commissioning/network-commissioning.h>
+#include <app/server/Server.h>
+#include <credentials/DeviceAttestationCredsProvider.h>
+#include <credentials/examples/DeviceAttestationCredsExample.h>
+#include <platform/Zephyr/wifi/ZephyrWifiDriver.h>
 
 #define LED_NODE DT_ALIAS(led0)
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
+
+using namespace ::chip;
+
+namespace {
+//DeviceInfoProviderImpl sExampleDeviceInfoProvider;
+
+app::Clusters::NetworkCommissioning::Instance sWiFiCommissioningInstance(0 /* endpoint */,
+                                                                         &(DeviceLayer::NetworkCommissioning::ZephyrWifiDriver::Instance()));
+} // namespace
 
 static struct net_mgmt_event_callback wifi_cb;
 static K_SEM_DEFINE(scan_done, 0, 1);
@@ -30,6 +43,35 @@ int main(void)
 	int ret;
 
 	ChipLogProgress(AppServer, "Bringing up Matter stack for %s (Zephyr)", CONFIG_BOARD_TARGET);
+
+	if (Platform::MemoryInit() != CHIP_NO_ERROR) {
+		ChipLogError(AppServer, "Platform::MemoryInit() failed");
+		return 1;
+	}
+
+	CHIP_ERROR err = DeviceLayer::PlatformMgr().InitChipStack();
+	if (err != CHIP_NO_ERROR) {
+		ChipLogError(AppServer, "PlatformMgr().InitChipStack() failed");
+		return 1;
+	}
+
+	/* Only Wifi support, no Thread support */
+	err = sWiFiCommissioningInstance.Init();
+	if (err != CHIP_NO_ERROR) {
+		ChipLogError(AppServer, "Wi-Fi commissioning initialization failed");
+		return 1;
+	}
+
+	// Example (test) DAC/PAI/CD. No factory-data partition. Not for production.
+	Credentials::SetDeviceAttestationCredentialsProvider(Credentials::Examples::GetExampleDACProvider());
+
+	static chip::CommonCaseDeviceServerInitParams initParams;
+	err = initParams.InitializeStaticResourcesBeforeServerInit();
+	if (err != CHIP_NO_ERROR) {
+		ChipLogError(AppServer, "Matter server resource initialization failed");
+		return 1;
+	}
+	/* TODO: Check if k_sleep(K_FOREVER); from original demo should be added here */
 
 	return 0;
 }
