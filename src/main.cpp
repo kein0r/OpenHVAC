@@ -8,9 +8,10 @@
 #include <credentials/DeviceAttestationCredsProvider.h>
 #include <credentials/examples/DeviceAttestationCredsExample.h>
 #include <data-model-providers/codegen/Instance.h>
-#include <platform/Zephyr/wifi/ZephyrWifiDriver.h>
+#include <setup_payload/OnboardingCodesUtil.h>
 
 #include <app/clusters/network-commissioning/network-commissioning.h>
+#include <platform/Zephyr/wifi/ZephyrWifiDriver.h>
 
 #define LED_NODE DT_ALIAS(led0)
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
@@ -82,7 +83,31 @@ int main(void)
 		ChipLogError(AppServer, "Matter server initialization failed");
 		return 1;
 	}
-	/* TODO: Check if k_sleep(K_FOREVER); from original demo should be added here */
+
+	    // The rendezvous flag must match the radios actually compiled in.
+    // TODO: advertise Wi-Fi PAF and commissioning over Thread once those transports
+    // are supported by this example.
+    ConfigurationMgr().LogDeviceConfig();
+#if CHIP_DEVICE_CONFIG_ENABLE_CHIPOBLE
+    PrintOnboardingCodes(RendezvousInformationFlags(RendezvousInformationFlag::kBLE));
+#else
+    PrintOnboardingCodes(RendezvousInformationFlags(RendezvousInformationFlag::kOnNetwork));
+#endif
+
+    // Everything above must be done before the CHIP thread starts.
+    if(PlatformMgr().StartEventLoopTask() != CHIP_NO_ERROR)
+	{
+		ChipLogError(AppServer, "PlatformMgr().StartEventLoopTask() failed");
+		return 1;
+	}
+
+    ChipLogProgress(AppServer, "Matter stack initialized");
+	
+	// The CHIP event loop runs on its own thread; park the main thread.
+	while (true)
+    {
+        k_sleep(K_FOREVER);
+    }
 
 	return 0;
 }
