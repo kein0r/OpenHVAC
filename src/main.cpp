@@ -3,19 +3,24 @@
 #include <zephyr/net/wifi_mgmt.h>
 #include <zephyr/net/net_mgmt.h>
 
-#include <app/clusters/network-commissioning/network-commissioning.h>
+#include <DeviceInfoProviderImpl.h>
 #include <app/server/Server.h>
 #include <credentials/DeviceAttestationCredsProvider.h>
 #include <credentials/examples/DeviceAttestationCredsExample.h>
+#include <data-model-providers/codegen/Instance.h>
 #include <platform/Zephyr/wifi/ZephyrWifiDriver.h>
+
+#include <app/clusters/network-commissioning/network-commissioning.h>
 
 #define LED_NODE DT_ALIAS(led0)
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
 
 using namespace ::chip;
+/* Need DeviceLayer namespace for DeviceInfoProviderImpl */
+using namespace ::chip::DeviceLayer;
 
 namespace {
-//DeviceInfoProviderImpl sExampleDeviceInfoProvider;
+DeviceInfoProviderImpl sExampleDeviceInfoProvider;
 
 app::Clusters::NetworkCommissioning::Instance sWiFiCommissioningInstance(0 /* endpoint */,
                                                                          &(DeviceLayer::NetworkCommissioning::ZephyrWifiDriver::Instance()));
@@ -69,6 +74,15 @@ int main(void)
 	err = initParams.InitializeStaticResourcesBeforeServerInit();
 	if (err != CHIP_NO_ERROR) {
 		ChipLogError(AppServer, "Matter server resource initialization failed");
+		return 1;
+	}
+	initParams.dataModelProvider = app::CodegenDataModelProviderInstance(initParams.persistentStorageDelegate);
+
+    sExampleDeviceInfoProvider.SetStorageDelegate(initParams.persistentStorageDelegate);
+    SetDeviceInfoProvider(&sExampleDeviceInfoProvider);
+
+    if (Server::GetInstance().Init(initParams) != CHIP_NO_ERROR) {
+		ChipLogError(AppServer, "Matter server initialization failed");
 		return 1;
 	}
 	/* TODO: Check if k_sleep(K_FOREVER); from original demo should be added here */
