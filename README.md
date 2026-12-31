@@ -43,7 +43,13 @@ Install Matter dependencies in Zephyr venv (yes, again)
 - `west debug`
 
 ## Test tools
-# Build chip-tool
+### uart:~$ terminal 
+Useful comands
+- `wifi connect -s SSID -p password -k 1`
+- `wifi status`
+- `net ipv4` or `net ipv6`
+
+### Build chip-tool
 Dependencies: libopenssl-3-devel, libevent-devel, gcc-c++
 - `cd connectedhomeip`
 - `./scripts/examples/gn_build_example.sh examples/chip-tool chip-tool`
