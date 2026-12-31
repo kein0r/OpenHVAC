@@ -54,15 +54,13 @@ int main(void)
 		return 1;
 	}
 
-	CHIP_ERROR err = DeviceLayer::PlatformMgr().InitChipStack();
-	if (err != CHIP_NO_ERROR) {
+	if (DeviceLayer::PlatformMgr().InitChipStack() != CHIP_NO_ERROR) {
 		ChipLogError(AppServer, "PlatformMgr().InitChipStack() failed");
 		return 1;
 	}
 
 	/* Only Wifi support, no Thread support */
-	err = sWiFiCommissioningInstance.Init();
-	if (err != CHIP_NO_ERROR) {
+	if (sWiFiCommissioningInstance.Init() != CHIP_NO_ERROR) {
 		ChipLogError(AppServer, "Wi-Fi commissioning initialization failed");
 		return 1;
 	}
@@ -71,8 +69,7 @@ int main(void)
 	Credentials::SetDeviceAttestationCredentialsProvider(Credentials::Examples::GetExampleDACProvider());
 
 	static chip::CommonCaseDeviceServerInitParams initParams;
-	err = initParams.InitializeStaticResourcesBeforeServerInit();
-	if (err != CHIP_NO_ERROR) {
+	if (initParams.InitializeStaticResourcesBeforeServerInit() != CHIP_NO_ERROR) {
 		ChipLogError(AppServer, "Matter server resource initialization failed");
 		return 1;
 	}
