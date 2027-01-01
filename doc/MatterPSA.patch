@@ -1,0 +1,16 @@
+diff --git a/config/zephyr/chip-module/CMakeLists.txt b/config/zephyr/chip-module/CMakeLists.txt
+index 1e188418..e7d91612 100644
+--- a/config/zephyr/chip-module/CMakeLists.txt
++++ b/config/zephyr/chip-module/CMakeLists.txt
+@@ -83,6 +83,11 @@ if(CONFIG_CHIP)
+         zephyr_include_directories($<TARGET_PROPERTY:mbedTLS,INTERFACE_INCLUDE_DIRECTORIES>)
+         zephyr_compile_definitions($<TARGET_PROPERTY:mbedTLS,INTERFACE_COMPILE_DEFINITIONS>)
+ 
++        if(TARGET psa_crypto_interface)
++            zephyr_include_directories($<TARGET_PROPERTY:psa_crypto_interface,INTERFACE_INCLUDE_DIRECTORIES>)
++            zephyr_compile_definitions($<TARGET_PROPERTY:psa_crypto_interface,INTERFACE_COMPILE_DEFINITIONS>)
++        endif()
++
+         if(CONFIG_SOC_FAMILY_NXP_RW AND CONFIG_MCUX_PSA_CRYPTO_DRIVER_ELS_PKC)
+             zephyr_compile_definitions(PSA_CRYPTO_DRIVER_ELS_PKC)
+         endif()

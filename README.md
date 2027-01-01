@@ -6,6 +6,7 @@
 
 ### Clone Matter
 Below is the essential part of [Prepare for building](https://project-chip.github.io/connectedhomeip-doc/guides/BUILDING.html#prepare-for-building)
+
 :warning: **Note:** python-dev (aka python313-dev) needs to be installed.
 - `git clone --depth=1 https://github.com/project-chip/connectedhomeip.git`
 - `./connectedhomeip/scripts/checkout_submodules.py --shallow --platform linux`
@@ -20,6 +21,10 @@ Below is the essential part of [Prepare for building](https://project-chip.githu
 - `west init -l OpenThermoMatter/`
 - `west update`
 - `west blobs fetch hal_infineon` to get [Wi-Fi Firmware Setup](https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html#wi-fi-firmware-setup)
+
+:warning: **Note:** There is a mismatched in PSA configuration. Zephyr’s app uses 112-byte PSA hash context, while the Matter GN library falls back to a configuration that produces 232 bytes. Patch (doc/MatterPSA.patch) needs to be applied to fix that
+- `cd connectedhomeip`
+- `git apply OpenThermoMatter/doc/MatterPSA.patch --directory=connectedhomeip`
 
 Install Matter dependencies in Zephyr venv (yes, again)
 - `pip install -r ./connectedhomeip/scripts/setup/requirements.build.txt`
