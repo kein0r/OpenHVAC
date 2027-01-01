@@ -23,7 +23,6 @@ Below is the essential part of [Prepare for building](https://project-chip.githu
 - `west blobs fetch hal_infineon` to get [Wi-Fi Firmware Setup](https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html#wi-fi-firmware-setup)
 
 :warning: **Note:** There is a mismatched in PSA configuration. Zephyr’s app uses 112-byte PSA hash context, while the Matter GN library falls back to a configuration that produces 232 bytes. Patch (doc/MatterPSA.patch) needs to be applied to fix that
-- `cd connectedhomeip`
 - `git apply OpenThermoMatter/doc/MatterPSA.patch --directory=connectedhomeip`
 
 Install Matter dependencies in Zephyr venv (yes, again)
