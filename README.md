@@ -48,6 +48,14 @@ Useful comands
 - `wifi status`
 - `net ipv4` or `net ipv6`
 
+### ZAP
+All zap related files are stored in [thermostat-common](src/thermostat-common) and are based on `connectedhomeip/examples/thermostat/thermostat-common/thermostat.zap`. To view, change, or generate 
+- `cd OpenThermoMatter`
+- View, change model `../connectedhomeip/scripts/tools/zap/run_zaptool.sh src/thermostat-common/thermostat.zap`
+- Generate .matter file `../connectedhomeip/scripts/tools/zap/generate.py src/thermostat-common/thermostat.zap`
+
+All other files are generated automatically when binary is build.
+
 ### Build chip-tool
 Dependencies: libopenssl-3-devel, libevent-devel, gcc-c++
 - `cd connectedhomeip`
